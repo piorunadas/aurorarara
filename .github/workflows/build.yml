@@ -1,0 +1,26 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+      - run: |
+          S=.github/workflows
+          mkdir -p projekt/src/main/java/pl/aurora/visuals projekt/src/main/resources
+          cp $S/*.java projekt/src/main/java/pl/aurora/visuals/
+          cp $S/fabric.mod.json projekt/src/main/resources/
+          cp $S/build.gradle $S/settings.gradle $S/gradle.properties projekt/
+          cd projekt
+          gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aurora-visuals
+          path: projekt/build/libs/*.jar
