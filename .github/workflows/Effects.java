@@ -38,7 +38,7 @@ public final class Effects {
         wasOnGround = onGround;
 
         if (circleAge >= 0) {
-            if (circleAge % 2 == 0) ring(mc, cx, cy, cz, 0.3 + circleAge * 0.12, 24);
+            ring(mc, cx, cy, cz, 0.3 + circleAge * 0.15, 32);
             if (++circleAge > 10) circleAge = -1;
         }
 
@@ -53,7 +53,7 @@ public final class Effects {
                     target.getWidth() * 0.9, 16);
         }
 
-        if (thirdPerson && mc.player.age % 3 == 0) {
+        if (thirdPerson && mc.player.age % 2 == 0) {
             if (Settings.chinaHat) {
                 ring(mc, x, top + 0.1, z, 0.55, 20);
                 ring(mc, x, top + 0.22, z, 0.3, 12);
@@ -71,7 +71,7 @@ public final class Effects {
     }
 
     private static void dot(MinecraftClient mc, double x, double y, double z) {
-        mc.particleManager.addParticle(new DustParticleEffect(Settings.rgb((x + z) * 2), 0.6f),
+        mc.particleManager.addParticle(new DustParticleEffect(Settings.rgb((x + z) * 2), 1.2f),
                 x, y, z, 0, 0, 0);
     }
 }
