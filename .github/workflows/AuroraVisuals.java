@@ -9,7 +9,6 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.particle.ParticleTypes;
 import net.minecraft.util.ActionResult;
 import org.lwjgl.glfw.GLFW;
 
@@ -27,19 +26,14 @@ public class AuroraVisuals implements ClientModInitializer {
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
             if (world.isClient() && entity instanceof LivingEntity living) {
                 Effects.setTarget(living);
-                if (Settings.hitParticles) {
-                    for (int i = 0; i < 20; i++) {
-                        MinecraftClient.getInstance().particleManager.addParticle(ParticleTypes.END_ROD,
-                                living.getX(), living.getBodyY(0.6), living.getZ(),
-                                (Math.random() - 0.5) * 0.3, Math.random() * 0.2, (Math.random() - 0.5) * 0.3);
-                    }
-                }
+                if (Settings.hitParticles) Effects.hit(living);
             }
             return ActionResult.PASS;
         });
 
         HudRenderCallback.EVENT.register((ctx, counter) -> {
             MinecraftClient mc = MinecraftClient.getInstance();
+            Effects.render(ctx, counter.getTickProgress(false));
             if (Settings.dot && mc.player != null && !mc.options.hudHidden
                     && mc.options.getPerspective().isFirstPerson()) {
                 int x = ctx.getScaledWindowWidth() / 2, y = ctx.getScaledWindowHeight() / 2;

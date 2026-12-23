@@ -9,11 +9,12 @@ public final class Settings {
 
     public static int rgb() { return rgb(0); }
 
-    /** W trybie zorzy kolor płynnie przechodzi od zieleni do fioletu. */
+    public static final String[] STYLES = {"Kropki", "Gwiazdki", "Serca", "Totem"};
+    public static int style = 0;
+
     public static int rgb(double offset) {
         if (!aurora) return COLORS[color];
-        double wave = (Math.sin(System.currentTimeMillis() / 600.0 + offset) + 1) / 2;
-        float hue = (float) (0.38 + wave * 0.40);
-        return java.awt.Color.HSBtoRGB(hue, 0.75f, 1f) & 0xFFFFFF;
+        double hue = System.currentTimeMillis() / 3000.0 + offset / 12.0;
+        return java.awt.Color.HSBtoRGB((float) (hue - Math.floor(hue)), 0.8f, 1f) & 0xFFFFFF;
     }
 }
